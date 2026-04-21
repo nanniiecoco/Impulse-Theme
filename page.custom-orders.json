@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "1761622735a92e217b": {
+      "type": "apps",
+      "blocks": {
+        "formcrm_form_gpt_XByjrJ": {
+          "type": "shopify://apps/formcrm/blocks/form_gpt/1e8b3e46-7a0a-4a10-b0e8-89ae67ce834b",
+          "settings": {
+            "form_id": "bcb5231d-127c-4d45-9a5c-72132ae301f4",
+            "section_background_color": "rgba(0,0,0,0)",
+            "card_background_color": "#ffffff",
+            "card_width": 724,
+            "card_padding": 30,
+            "card_radius": 2,
+            "card_border_size": 1,
+            "card_border_color": "#f3f3f3",
+            "card_border_style": "solid",
+            "card_alignment": "center",
+            "card_shadow": true,
+            "block_margin_top": 50,
+            "block_margin_bottom": 100,
+            "block_margin_left": 0,
+            "block_margin_right": 0,
+            "image_position": "top"
+          }
+        }
+      },
+      "block_order": [
+        "formcrm_form_gpt_XByjrJ"
+      ],
+      "settings": {
+        "full_width": false,
+        "space_around": true
+      }
+    },
+    "text_and_image_BMhcAU": {
+      "type": "text-and-image",
+      "custom_css": [
+        "a {color: #005cc5;}"
+      ],
+      "name": "t:sections.text-and-image.presets.image_with_text.name",
+      "settings": {
+        "image": "shopify://shop_images/Custom_Orders_01.png",
+        "image_mask": "landscape",
+        "image2": "shopify://shop_images/Custom_Orders_02.png",
+        "image2_mask": "landscape",
+        "subtitle": "",
+        "title": "หมายเหตุ",
+        "text": "<p><strong>ลูกค้าที่สนใจพัฒนาและออกแบบเครื่องแบบ ให้หน่วยงานและองค์กร <br/>ติดต่อฝ่ายขายและพัฒนาเครื่องแบบให้หน่วยงานและองค์กร</strong><br/>โทร: (+66)8-0285-6862<br/>อีเมล: <a href=\"mailto:admin@valor-px.com\" target=\"_blank\">admin@valor-px.com</a></p><p></p><p><strong>บริษัท เวเลอร์ สแตรติจิก จำกัด</strong><br/>284 ถนน สตรีวิทยา 2 ซอย 23 แขวงลาดพร้าว เขตลาดพร้าว กรุงเทพมหานคร 10230 ประเทศไทย<br/>โรงงานและฝ่ายผลิต</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "align_text": "left",
+        "image_width": "50",
+        "layout": "right",
+        "divider": false,
+        "top_padding": true,
+        "bottom_padding": true,
+        "lazyload_images": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "1761622735a92e217b",
+    "text_and_image_BMhcAU"
+  ]
+}
