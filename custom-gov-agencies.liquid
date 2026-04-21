@@ -1,0 +1,109 @@
+<section class="page-width">
+<div class="container container--flush">
+<style>
+/* .page__sub-header,
+.page__sub-header .breadcrumb,
+.page__sub-header .breadcrumb__list,
+.page__sub-header .breadcrumb__item {
+  display: none !important;
+} */
+
+</style>
+
+
+
+
+</div>
+</section>
+
+
+<!-- remove Powered by Grouptify trademark -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const hideBadge = () => {
+    document.querySelectorAll('a[href*="apps.shopify.com/grouptify-combined-listings"]')
+      .forEach(a => { const box = a.closest('div'); if (box) box.style.display = 'none'; });
+  };
+  hideBadge();
+
+  // If the app injects it later, keep watching
+  const mo = new MutationObserver(hideBadge);
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+});
+</script>
+
+
+<script>
+(function() {
+  // 1) ใส่ group-id ที่ต้องการให้ใช้ mapping เดียวกัน
+  const GROUP_IDS = ["oQlGE8dtF1", "vjjbj2GpXl"]; // <- แก้เป็นของจริง
+
+  // 2) ใส่รูปใหม่ครั้งเดียว ใช้ร่วมกันทั้งสอง group
+  const SHARED_MAP = {
+      "กองทัพบก": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Royal_Thai_Army.jpg?v=1756718571",
+    "กองทัพเรือ": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Royal_Thai_Navy.jpg?v=1756718571",
+    "กองทัพอากาศ": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Royal_Thai_Air_Force.jpg?v=1756718571",
+    "กองบัญชาการกองทัพไทย [Logo ภาษาอังกฤษ]": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Royal_Thai_Armed_Forces_EN.jpg?v=1756718571",
+    "กองบัญชาการกองทัพไทย [Logo ภาษาไทย]": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Royal_Thai_Armed_Forces_TH.jpg?v=1756718571",
+    "หน่วยบัญชาการสงครามพิเศษ": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Special_Warfare_Command.jpg?v=1756718571",
+    "รพศ.1": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_1st_Special_Forces_Regiment.jpg?v=1756718571",
+    "รพศ.3": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_3rd_Special_Forces_Regiment.jpg?v=1756718571",
+    "SEAL [Logo ภาษาอังกฤษ]": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_SEAL_EN.jpg?v=1756718571",
+    "SEAL [Logo ภาษาไทย]": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_SEAL_TH.jpg?v=1756718571",
+    "DSI": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_DSI.jpg?v=1756718571",
+    "นย.": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Royal_Thai_Marine_Corps.jpg?v=1756718572",
+    "นย. ลาดตระเวน": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Reconnaissance_Battalion.jpg?v=1756718571",
+    "หน่วยประดาน้ำ": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Explosive_Ordnance_Disposal.jpg?v=1756718571",
+    "RECON": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_RECON.jpg?v=1756718571",
+    "CTOC": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_CTOC.jpg?v=1756718571",
+    "S.W.A.T.": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_S.W.A.T.jpg?v=1756718571",
+    "กองปราบปราม": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Crime_Suppression_Division.jpg?v=1756718572",
+    "กองอาสารักษาดินแดน": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_Volunteer_Defense_Corps.jpg?v=1756718572",
+    "กรมการปกครอง": "https://cdn.shopify.com/s/files/1/0317/4134/5851/files/Logo_-_DOPA.jpg?v=1756718572",
+  };
+
+  function applyOverrides() {
+    GROUP_IDS.forEach(groupId => {
+      const selector = `.mpg-swatch[group-id="${groupId}"] [o-name="หน่วยงาน"].mpg-swatch__option`;
+      document.querySelectorAll(selector).forEach(opt => {
+        const key = opt.getAttribute('o-value');
+        const url = SHARED_MAP[key];
+        if (!url) return;
+        const imgDiv = opt.querySelector('div[style*="background-image"], div');
+        if (imgDiv) {
+          imgDiv.style.backgroundImage = `url('${url}')`;
+          imgDiv.style.backgroundSize = 'cover';
+          imgDiv.style.backgroundPosition = 'center';
+        }
+      });
+    });
+  }
+
+  applyOverrides();
+
+  // กัน re-render ของแอป
+  const obs = new MutationObserver(applyOverrides);
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+
+
+{% schema %}
+  {
+    "name": "Custom Gov Agencies",
+    "tag": "section",
+    "class": "section-custom-gov-agencies",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Custom Gov Agencies"
+      }
+    ],
+    "disabled_on": {
+      "groups": [
+        "aside"
+      ]
+    }
+  }
+{% endschema %}

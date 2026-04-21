@@ -1,0 +1,314 @@
+<section class="valor-featured-grid">
+  <div class="container container--flush">
+    <div class="valor-featured-grid__header">
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="valor-featured-grid__viewall">
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="valor-featured-grid__slider">
+      <button class="valor-grid-btn valor-grid-btn--left" type="button" aria-label="Previous">&#10094;</button>
+
+      <div class="valor-featured-grid__items-wrapper">
+        <div class="valor-featured-grid__items">
+          {% for block in section.blocks %}
+            <div class="valor-featured-grid__item" {{ block.shopify_attributes }}>
+              {% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{% endif %}
+
+              <div class="valor-featured-grid__image-wrap">
+                {% if block.settings.image != blank %}
+                  <img src="{{ block.settings.image | image_url: width: 800 }}" loading="lazy" alt="">
+                {% else %}
+                  {{ 'image' | placeholder_svg_tag }}
+                {% endif %}
+
+                {% if block.settings.text != blank %}
+                  <div class="valor-featured-grid__text">
+                    {{ block.settings.text }}
+                  </div>
+                {% endif %}
+              </div>
+
+              {% if block.settings.link != blank %}</a>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button class="valor-grid-btn valor-grid-btn--right" type="button" aria-label="Next">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<style>
+    .valor-featured-grid {
+      padding: 60px 24px 80px;
+      background-color: #f5f5f5;
+    }
+
+    .valor-featured-grid__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .valor-featured-grid__header h2 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    /* View all */
+    .valor-featured-grid__viewall {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .valor-featured-grid__viewall::after {
+      content: "→";
+      transition: transform .25s ease;
+    }
+    .valor-featured-grid__viewall:hover {
+      opacity: .85;
+      transform: translateX(2px);
+    }
+    .valor-featured-grid__viewall:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* ===== Slider Layout ===== */
+    .valor-featured-grid__slider {
+      position: relative;
+    }
+
+    .valor-featured-grid__items-wrapper {
+      overflow: hidden;
+    }
+
+.valor-featured-grid__items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 80px) / 5); /* 4 gaps x 20px */
+  gap: 20px;
+  transition: transform .4s ease;
+}
+
+
+    /* Card */
+    .valor-featured-grid__item {
+      overflow: hidden;
+      border-radius: 6px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .valor-featured-grid__item img {
+      width: 100%;
+      display: block;
+      transition: transform .35s ease;
+    }
+    .valor-featured-grid__item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+    .valor-featured-grid__item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Buttons */
+    .valor-grid-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .valor-grid-btn--left { left: -10px; }
+    .valor-grid-btn--right { right: -10px; }
+
+    /* Tablet */
+@media (max-width: 1024px) {
+  .valor-featured-grid__items {
+    grid-auto-columns: calc((100% - 40px) / 3); /* 2 gaps */
+  }
+}
+
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .valor-featured-grid {
+        padding: 40px 16px 60px;
+      }
+
+      .valor-featured-grid__items {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+
+      .valor-featured-grid__item {
+        flex: 0 0 80%;
+        scroll-snap-align: start;
+      }
+
+      .valor-grid-btn {
+        display: none;
+      }
+
+      .valor-featured-grid__item:hover,
+      .valor-featured-grid__item:hover img {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    .valor-featured-grid__image-wrap {
+    position: relative;
+  }
+
+  .valor-featured-grid__text {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    font-size: 34px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 2px 2px 4px #000000;
+    border-radius: 20px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    .valor-featured-grid__text {
+      font-size: 30px;
+      padding: 5px 12px;
+    }
+    .valor-featured-grid__text {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    padding: 6px 5px;
+    font-weight: 600;
+    {% comment %} width: 65%; {% endcomment %}
+    text-align: center;
+    color: #fff;
+    text-shadow: 2px 2px 4px #000000;
+    border-radius: 20px;
+     white-space: none;
+    word-break: break-all;
+    pointer-events: none;
+}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Grid",
+  "enabled_on": {
+    "templates": ["index", "page", "collection", "product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "View all text",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "View all link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text on image",
+          "default": "เสื้อโปโล"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Grid"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.valor-featured-grid').forEach(function (section) {
+      const track = section.querySelector('.valor-featured-grid__items');
+      const prev = section.querySelector('.valor-grid-btn--left');
+      const next = section.querySelector('.valor-grid-btn--right');
+
+      let index = 0;
+
+      function visibleCount() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1024) return 3;
+        return 5;
+      }
+
+      function slide(dir) {
+        const items = track.children.length;
+        const maxIndex = Math.max(0, items - visibleCount());
+        index = Math.min(maxIndex, Math.max(0, index + dir));
+
+        const itemWidth = track.children[0].offsetWidth + 20;
+        track.style.transform = `translateX(-${index * itemWidth}px)`;
+      }
+
+      prev.addEventListener('click', () => slide(-1));
+      next.addEventListener('click', () => slide(1));
+
+      window.addEventListener('resize', () => {
+        index = 0;
+        track.style.transform = 'translateX(0)';
+      });
+    });
+  });
+</script>

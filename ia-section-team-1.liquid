@@ -1,0 +1,368 @@
+{%- comment -%}
+  /**
+   * Incredible Apps (IA) - Team Members Section v1.0.0
+   * -----------------------------------------------
+   * A responsive team members showcase section
+   * website: https://incredile-apps.com/
+   *
+   * @version: 1.0.0
+   * @author: Incredible Apps (IA)
+   * @requires Shopify Online Store 2.0+
+   */
+{%- endcomment -%}
+
+{%- liquid
+  # Configuration variables
+  assign section_id = section.id
+  assign heading_font = section.settings.heading_font
+  assign heading_size = section.settings.heading_size
+  assign heading_color = section.settings.heading_color
+  assign section_width = section.settings.section_width
+  assign padding_top = section.settings.padding_top
+  assign padding_bottom = section.settings.padding_bottom
+-%}
+
+<section
+  id="ia-section-team-1-{{ section_id }}"
+  class="ia-section-team-1"
+  style="padding-top: {{ padding_top }}px; padding-bottom: {{ padding_bottom }}px;"
+  data-section-id="{{ section_id }}"
+  data-section-type="team-members"
+>
+  <div class="ia-section-team-1__container" style="max-width: {{ section_width }}px;">
+    <div class="ia-section-team-1__header">
+      <h2
+        class="ia-section-team-1__heading"
+        style="
+          font-family: {{ heading_font.family }};
+          font-weight: {{ heading_font.weight }};
+          font-size: {{ heading_size }}px;
+          color: {{ heading_color }};
+        "
+      >
+        {{ section.settings.title }}
+      </h2>
+    </div>
+
+    <div class="ia-section-team-1__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'team_member' %}
+          <div class="ia-section-team-1__member" {{ block.shopify_attributes }}>
+            <figure class="ia-section-team-1__figure">
+              {% if block.settings.image %}
+                {{
+                  block.settings.image
+                  | image_url: width: 400
+                  | image_tag: loading: 'lazy', class: 'ia-section-team-1__image', alt: block.settings.name
+                }}
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'ia-section-team-1__image ia-section-team-1__placeholder' }}
+              {% endif %}
+              <figcaption class="ia-section-team-1__caption">
+                <div
+                  class="ia-section-team-1__name"
+                  style="
+                    font-size: {{ block.settings.name_size }}px;
+                    color: {{ block.settings.name_color }};
+                  "
+                >
+                  {{ block.settings.name }}
+                </div>
+                <div
+                  class="ia-section-team-1__position"
+                  style="
+                    font-size: {{ block.settings.position_size }}px;
+                    color: {{ block.settings.position_color }};
+                  "
+                >
+                  {{ block.settings.position }}
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% style %}
+  /* Base styles */
+  .ia-section-team-1 {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+  }
+
+  .ia-section-team-1 *,
+  .ia-section-team-1 *::before,
+  .ia-section-team-1 *::after {
+    box-sizing: border-box;
+  }
+
+  /* Container and layout */
+  .ia-section-team-1__container {
+    width: calc(100% - 2.5rem);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ia-section-team-1__header {
+    margin-bottom: 2rem;
+  }
+
+  .ia-section-team-1__heading {
+    text-align: center;
+    margin: 0 0 1rem;
+    line-height: 1.2;
+  }
+
+  /* Team grid layout */
+  .ia-section-team-1__grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Team member card */
+  .ia-section-team-1__member {
+    border-radius: 0.25em;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .ia-section-team-1__member:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .ia-section-team-1__figure {
+    margin: 0;
+    position: relative;
+  }
+
+  .ia-section-team-1__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+  }
+
+  .ia-section-team-1__caption {
+    padding: 1rem 0.75rem 0.75rem;
+    text-align: center;
+  }
+
+  .ia-section-team-1__name {
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+  }
+
+  .ia-section-team-1__position {
+    margin-top: 0.25rem;
+    line-height: 1.3;
+  }
+
+  /* Support for rich text in name and position */
+  .ia-section-team-1__name b,
+  .ia-section-team-1__name strong {
+    font-weight: 700;
+  }
+
+  .ia-section-team-1__name i,
+  .ia-section-team-1__name em {
+    font-style: italic;
+  }
+
+  .ia-section-team-1__position b,
+  .ia-section-team-1__position strong {
+    font-weight: 700;
+  }
+
+  .ia-section-team-1__position i,
+  .ia-section-team-1__position em {
+    font-style: italic;
+  }
+
+  /* Placeholder SVG styling */
+  .ia-section-team-1__placeholder {
+    background-color: #f6f6f6;
+  }
+
+  /* Responsive styles */
+  @media (min-width: 576px) {
+    .ia-section-team-1__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .ia-section-team-1__container {
+      width: calc(100% - 3rem);
+    }
+
+    .ia-section-team-1__header {
+      margin-bottom: 3rem;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .ia-section-team-1__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "IA - Team Members #1",
+  "class": "ia-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Our Team."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Section width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "helvetica_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 36
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "team_member",
+      "name": "Team Member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Member Image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "name",
+          "label": "Name",
+          "default": "Team Member"
+        },
+        {
+          "type": "range",
+          "id": "name_size",
+          "min": 14,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "label": "Name font size",
+          "default": 20
+        },
+        {
+          "type": "color",
+          "id": "name_color",
+          "label": "Name color",
+          "default": "#000000"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "position",
+          "label": "Position",
+          "default": "Job Title"
+        },
+        {
+          "type": "range",
+          "id": "position_size",
+          "min": 12,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Position font size",
+          "default": 16
+        },
+        {
+          "type": "color",
+          "id": "position_color",
+          "label": "Position color",
+          "default": "#666666"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "IA - Team Members #1",
+      "blocks": [
+        {
+          "type": "team_member"
+        },
+        {
+          "type": "team_member"
+        },
+        {
+          "type": "team_member"
+        },
+        {
+          "type": "team_member"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

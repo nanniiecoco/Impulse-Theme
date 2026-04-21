@@ -1,0 +1,154 @@
+{% comment %}
+  Section: Image + Feature Columns (Premium Style)
+{% endcomment %}
+
+<section class="valor-feature-section">
+  <div class="valor-feature-container">
+
+    <!-- Left Product -->
+    <a href="{{ section.settings.left_link }}" class="valor-feature-left">
+      {% if section.settings.left_image != blank %}
+        <div class="valor-image-wrap">
+          <img src="{{ section.settings.left_image | image_url: width: 700 }}" alt="{{ section.settings.left_title }}">
+        </div>
+      {% endif %}
+      <h3>{{ section.settings.left_title }}</h3>
+      <p>{{ section.settings.left_text }}</p>
+      <span class="valor-btn">{{ section.settings.left_button }}</span>
+    </a>
+
+    <!-- Right Features -->
+    <div class="valor-feature-right">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="valor-feature-box">
+          <div class="valor-image-wrap small">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 500 }}" alt="{{ block.settings.title }}">
+            {% endif %}
+          </div>
+          <h4>{{ block.settings.title }}</h4>
+          <p>{{ block.settings.text }}</p>
+          <span class="valor-btn outline">{{ block.settings.button }}</span>
+        </a>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.valor-feature-section {
+  padding: 80px 20px;
+  background: #fff;
+}
+
+.valor-feature-container {
+  max-width: 1280px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+}
+
+.valor-feature-left,
+.valor-feature-box {
+  text-decoration: none;
+  color: #111;
+}
+
+.valor-image-wrap {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f3f3f3;
+}
+
+.valor-image-wrap img {
+  width: 100%;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.valor-feature-left:hover img,
+.valor-feature-box:hover img {
+  transform: scale(1.06);
+}
+
+.valor-feature-left h3 {
+  font-size: 22px;
+  margin: 18px 0 6px;
+}
+
+.valor-feature-left p {
+  font-size: 14px;
+  color: #555;
+}
+
+.valor-feature-right {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 28px;
+}
+
+.valor-feature-box h4 {
+  margin: 14px 0 6px;
+  font-size: 16px;
+}
+
+.valor-feature-box p {
+  font-size: 13px;
+  color: #666;
+}
+
+.valor-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+.valor-btn.outline {
+  background: transparent;
+  color: #000;
+  border: 1px solid #000;
+}
+
+@media (max-width: 900px) {
+  .valor-feature-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+{% comment %} {% schema %}
+{
+  "name": "Image + Feature Links (Premium)",
+  "settings": [
+    {"type": "image_picker", "id": "left_image", "label": "Left Image"},
+    {"type": "text", "id": "left_title", "label": "Left Title"},
+    {"type": "textarea", "id": "left_text", "label": "Left Text"},
+    {"type": "url", "id": "left_link", "label": "Left Link"},
+    {"type": "text", "id": "left_button", "label": "Left Button Text", "default": "ดูสินค้า"}
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Box",
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Image"},
+        {"type": "text", "id": "title", "label": "Title"},
+        {"type": "textarea", "id": "text", "label": "Text"},
+        {"type": "url", "id": "link", "label": "Link"},
+        {"type": "text", "id": "button", "label": "Button Text", "default": "ดูเพิ่มเติม"}
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {"name": "Image + Feature Links (Premium)"}
+  ]
+}
+{% endschema %} {% endcomment %}

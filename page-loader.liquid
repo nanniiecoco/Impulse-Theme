@@ -1,0 +1,143 @@
+{% comment %}
+{% if template contains 'product'
+  and product.handle == 'custom-native-bdu-amy'
+  or template contains 'product'
+  and product.handle == 'custom-standard-bdu-amy' %}
+
+
+<div id="page-loader">
+  <img
+    src="https://cdn.shopify.com/s/files/1/0529/1674/8469/files/Valor_PX_-_Loading.gif?v=1770009038"
+    alt="Loading">
+</div>
+
+
+<style>
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#page-loader img{
+  width: 280px;          
+  max-width: 60vw;       
+  height: auto;          
+  object-fit: contain;
+}
+</style>
+
+<script>
+window.addEventListener('load', function () {
+  var loader = document.getElementById('page-loader');
+  if (!loader) return;
+
+  var MIN_TIME =5000;
+
+  setTimeout(function () {
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity .4s ease';
+
+    setTimeout(function () {
+      loader.remove();
+    }, 400);
+  }, MIN_TIME);
+});
+</script>
+
+{% endif %}
+{% endcomment %}
+
+
+
+
+{% if template contains 'product'
+  and product.handle == 'custom-native-bdu-army'
+  or template contains 'product'
+  and product.handle == 'custom-standard-bdu-army' %}
+
+<div id="page-loader" class="is-visible" aria-hidden="false">
+  <img
+    src="https://cdn.shopify.com/s/files/1/0529/1674/8469/files/Valor_PX_-_Loading.gif?v=1770009038"
+    alt="Loading">
+</div>
+
+<style>
+  #page-loader{
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .35s ease, visibility .35s ease;
+  }
+  #page-loader img{
+    width: 280px;
+    max-width: 60vw;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* state */
+  #page-loader.is-hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #page-loader.is-visible{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+(function () {
+  var loader = document.getElementById('page-loader');
+  if (!loader) return;
+
+  function showLoader() {
+    loader.classList.add('is-visible');
+    loader.classList.remove('is-hidden');
+    loader.setAttribute('aria-hidden', 'false');
+  }
+
+  function hideLoader() {
+    loader.classList.add('is-hidden');
+    loader.classList.remove('is-visible');
+    loader.setAttribute('aria-hidden', 'true');
+  }
+
+  // ===== 1) ตอนเข้า page =====
+  window.addEventListener('load', function () {
+    var MIN_TIME = 5000;
+    setTimeout(hideLoader, MIN_TIME);
+  });
+
+  // ===== 2) ตอนกด Add to cart ของ CPB =====
+  // ใช้ capture=true เพื่อให้จับได้ก่อนที่ CPB จะ stopPropagation
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button.cpb-actions-btn.cpb-add-to-cart-button, button.cpb-add-to-cart-button');
+    if (!btn) return;
+
+    showLoader();
+
+    // ถ้าเป็น AJAX แล้วไม่เปลี่ยนหน้า ให้มี fallback ซ่อนเอง (กันค้าง)
+    clearTimeout(window.__cpbLoaderFallback);
+    window.__cpbLoaderFallback = setTimeout(hideLoader, 12000);
+  }, true);
+
+  // (ถ้าธีม/สคริปต์ของคุณมี event อัปเดตตะกร้า ก็ให้ปลด Loader ได้)
+  document.addEventListener('cart:updated', hideLoader);
+  document.addEventListener('cart:refresh', hideLoader);
+
+})();
+</script>
+
+{% endif %}
