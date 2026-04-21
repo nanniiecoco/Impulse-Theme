@@ -1,0 +1,963 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction }}">
+  <head>
+    <link rel="preload" as="script" href="https://cdn.convertpagebuilder.com/main.js">
+    <link rel="preload" as="fetch" href="{{ product.url }}.js" crossorigin>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-PHSFB8ZP');
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Canonical URL -->
+    {% comment %} <link rel="canonical" href="{{ canonical_url }}"> {% endcomment %}
+
+    <!-- Hreflang Tags for Multilingual Stores {language}-{region} -->
+    {% comment %}
+      <link rel="alternate" hreflang="x-default" href="https://valor-px.com">
+      <link rel="alternate" hreflang="th-TH" href="https://valor-px.com">
+      <link rel="alternate" hreflang="en-TH" href="https://valor-px.com/en">
+
+      <link rel="alternate" hreflang="en-US" href="https://valor-px.com/en">
+    {% endcomment %}
+
+    <!-- LINE Tag Base Code -->
+    <!-- Do Not Modify -->
+    <script>
+      (function (g, d, o) {
+        g._ltq = g._ltq || [];
+        g._lt =
+          g._lt ||
+          function () {
+            g._ltq.push(arguments);
+          };
+        var h = location.protocol === 'https:' ? 'https://d.line-scdn.net' : 'http://d.line-cdn.net';
+        var s = d.createElement('script');
+        s.async = 1;
+        s.src = o || h + '/n/line_tag/public/release/v1/lt.js';
+        var t = d.getElementsByTagName('script')[0];
+        t.parentNode.insertBefore(s, t);
+      })(window, document);
+      _lt('init', {
+        customerType: 'account',
+        tagId: '7ed996ba-99ac-4500-b435-fc21486897e3',
+      });
+      _lt('send', 'pv', ['7ed996ba-99ac-4500-b435-fc21486897e3']);
+    </script>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://tr.line.me/tag.gif?c_t=lap&t_id=7ed996ba-99ac-4500-b435-fc21486897e3&e=pv&noscript=1"
+      >
+    </noscript>
+    <!-- End LINE Tag Base Code -->
+
+    <script>
+      _lt(
+        'send',
+        'cv',
+        {
+          type: 'Conversion',
+        },
+        ['7ed996ba-99ac-4500-b435-fc21486897e3']
+      );
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        document.documentElement.classList.add('loaded');
+        document.body.classList.add('loaded');
+      });
+    </script>
+
+    <script>
+      (function () {
+        function showCPBAfterLoad() {
+          document.querySelectorAll('iframe[src*="cpb"], iframe[src*="convert"]').forEach((f) => {
+            f.style.opacity = '1';
+            f.style.pointerEvents = 'auto';
+          });
+        }
+
+        // หน่วงนิดนึงให้ CPB โหลดเสร็จ
+        setTimeout(showCPBAfterLoad, 800);
+      })();
+    </script>
+
+    <!-- Facebook -->
+    <meta name="facebook-domain-verification" content="vfxxf5oip1ws67jnnvsakj9lpnjd60">
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_button }}">
+    <!-- <link rel="canonical" href="{{ canonical_url }}"> -->
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+    <link rel="dns-prefetch" href="https://ajax.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    <link rel="dns-prefetch" href="https://maps.gstatic.com">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
+    {%- endif -%}
+
+    {%- render 'seo-title' -%}
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- render 'social-meta-tags' -%}
+
+    {%- render 'font-face' -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- render 'css-variables' -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+
+      window.theme = window.theme || {};
+      theme.routes = {
+        home: "{{ routes.root_url }}",
+        cart: "{{ routes.cart_url | append: '.js' }}",
+        cartPage: "{{ routes.cart_url }}",
+        cartAdd: "{{ routes.cart_add_url | append: '.js' }}",
+        cartChange: "{{ routes.cart_change_url | append: '.js' }}",
+        search: "{{ routes.search_url }}",
+        predictiveSearch: "{{ routes.predictive_search_url }}"
+      };
+      theme.strings = {
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        inStockLabel: {{ 'products.product.in_stock_label' | t | json }},
+        oneStockLabel: {{ 'products.product.stock_label.one' | t: count: '[count]' | json }},
+        otherStockLabel: {{ 'products.product.stock_label.other' | t: count: '[count]' | json }},
+        willNotShipUntil: {{ 'products.product.will_not_ship_until' | t: date: '[date]' | json }},
+        willBeInStockAfter: {{ 'products.product.will_be_in_stock_after' | t: date: '[date]' | json }},
+        waitingForStock: {{ 'products.product.waiting_for_stock' | t | json }},
+        savePrice: {{ 'products.general.save_html' | t: saved_amount: '[saved_amount]' | json }},
+        cartEmpty: {{ 'cart.general.empty' | t | json }},
+        cartTermsConfirmation: {{ 'cart.general.terms_confirm' | t | json }},
+        searchCollections: {{ 'general.search.collections' | t | json }},
+        searchPages: {{ 'general.search.pages' | t | json }},
+        searchArticles: {{ 'general.search.articles' | t | json }},
+        productFrom: {{ 'products.general.from_text_html' | t: price: '' | json }},
+        maxQuantity: {{ 'cart.general.max_quantity' | t: quantity: '[quantity]', title: '[title]' | json }}
+      };
+      theme.settings = {
+        cartType: {{ settings.cart_type | json }},
+        isCustomerTemplate: {% if request.page_type contains 'customers/' %}true{% else %}false{% endif %},
+        moneyFormat: {{ shop.money_format | json }},
+        saveType: {{ settings.product_save_type | json }},
+        productImageSize: {{ settings.product_grid_image_size | json }},
+        productImageCover: {{ settings.product_grid_image_fill }},
+        predictiveSearch: {{ settings.predictive_search_enabled }},
+        predictiveSearchType: {{ settings.search_type | json }},
+        predictiveSearchVendor: {{ settings.predictive_search_show_vendor | json }},
+        predictiveSearchPrice: {{ settings.predictive_search_show_price | json }},
+        quickView: {{ settings.quick_shop_enable }},
+        themeName: 'Impulse',
+        themeVersion: "7.6.2"
+      };
+    </script>
+
+    {{ content_for_header }}
+
+    <script src="{{ 'vendor-scripts-v11.js' | asset_url | split: '?' | first }}" defer="defer"></script>
+
+    {%- if shop.enabled_currencies.size > 1 -%}
+      <link rel="stylesheet" href="{{ 'country-flags.css' | asset_url | split: '?' | first }}">
+    {%- endif -%}
+
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+    {%- if request.page_type contains 'customers/' -%}
+      <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {% if request.design_mode %}
+      <script>
+        theme.settings.email = {{ shop.email | json }}
+      </script>
+      <script src="https://api.archetypethemes.co/design-mode.js" defer="defer"></script>
+    {% endif %}
+  </head>
+
+  <body
+    class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}"
+    data-center-text="{{ settings.type_body_align_text }}"
+    data-button_style="{{ settings.button_style }}"
+    data-type_header_capitalize="{{ settings.type_header_capitalize }}"
+    data-type_headers_align_text="{{ settings.type_headers_align_text }}"
+    data-type_product_capitalize="{{ settings.type_product_capitalize }}"
+    data-swatch_style="{{ settings.swatch_style }}"
+    {% if settings.disable_animations %}
+      data-disable-animations="true"
+    {% endif %}
+  >
+    {% section 'page-loader' %}
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PHSFB8ZP"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a class="in-page-link visually-hidden skip-link" href="#MainContent">
+      {{- 'general.accessibility.skip_to_content' | t -}}
+    </a>
+
+    <div id="PageContainer" class="page-container">
+      <div class="transition-body">
+        {%- sections 'header-group' -%}
+        {%- sections 'popup-group' -%}
+
+        <main class="main-content" id="MainContent">
+          {{ content_for_layout }}
+        </main>
+
+        {%- sections 'footer-group' -%}
+      </div>
+    </div>
+
+    {%- liquid
+      render 'video-modal'
+      render 'photoswipe-template'
+      render 'tool-tip'
+    -%}
+
+    {% comment %} Image markup used when building product grid item via JS {% endcomment %}
+    <template id="naturalImageMarkup">
+      <div class="image-wrap" style="height: 0;">
+        <image-element data-aos="image-fade-in" data-aos-offset="150">
+          <img class="grid-product__image image-element" width height src srcset loading="lazy" alt>
+        </image-element>
+      </div>
+    </template>
+    <template id="fixedRatioImageMarkup">
+      <div class="grid__image-ratio">
+        <image-element data-aos="image-fade-in" data-aos-offset="150">
+          <img class="image-element" width height src srcset loading="lazy" alt>
+        </image-element>
+      </div>
+    </template>
+    {%- sections 'smi-group' -%}
+    <!-- Floating Image -->
+    <div id="floating-ad">
+      <button id="close-floating">✕</button>
+      <a href="https://valortacticalstore.com/pages/custom-uniforms" target="_blank">
+        <img src="https://cdn.shopify.com/s/files/1/0317/4134/5851/files/pop-up_-01.png?v=1770266567" alt="Promo">
+      </a>
+    </div>
+
+    <style>
+      #floating-ad {
+        position: fixed;
+        bottom: 100px; /* ดันขึ้น */
+        right: 20px;
+        width: 140px;
+        z-index: 9999;
+      }
+      #floating-ad {
+        position: fixed;
+        right: 20px;
+        bottom: 90px;
+        z-index: 9999;
+        transition: bottom 0.3s ease;
+      }
+
+
+      #floating-ad {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      #floating-ad:hover {
+        transform: translateY(-8px) scale(1.05);
+        {% comment %} box-shadow: 0 12px 25px rgba(0,0,0,0.25); {% endcomment %}
+      }
+
+      #floating-ad img {
+        width: 100%;
+        border-radius: 10px;
+        {% comment %} box-shadow: 0 4px 12px rgba(0,0,0,0.3); {% endcomment %}
+      }
+
+      #close-floating {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      @media (max-width: 768px) {
+        #floating-ad {
+          display: none !important;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {opacity:0; transform:translateY(20px);}
+        to {opacity:1;}
+      }
+    </style>
+
+    <script>
+      document.getElementById('close-floating').onclick = function () {
+        document.getElementById('floating-ad').style.display = 'none';
+      };
+    </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const floating = document.getElementById('floating-ad');
+
+        function checkWidget() {
+          const closeBtn = document.querySelector('.trigger-button-close-wrapper');
+
+          if (!closeBtn || !floating) return;
+
+          const isOpen = !closeBtn.classList.contains('hidden');
+
+          floating.style.bottom = isOpen ? '280px' : '80px';
+        }
+
+        // ตรวจครั้งแรก
+        checkWidget();
+
+        // เฝ้าดู class เปลี่ยน
+        const observer = new MutationObserver(checkWidget);
+
+        observer.observe(document.body, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class'],
+        });
+      });
+    </script>
+
+    <script>
+      (function () {
+        /********************
+         * CONFIG
+         ********************/
+        const NOTE_PREFIX = 'CPB SUMMARY:'; // กันซ้ำ/ลบของเก่า
+        const ENABLE_AUTO_ADD = true; // ถ้าไม่อยาก auto-add ให้เปลี่ยนเป็น false
+        const HIDE_AUTO_ITEMS_IN_CART = true; // ซ่อน line item ที่ auto-add (บนหน้า cart)
+        const DEBUG = true;
+
+        // ===== SKU (ใน [วงเล็บ]) -> Shopify Variant ID =====
+        // หมายเหตุ: ถ้ามี key ซ้ำ "ตัวท้ายสุดจะทับตัวแรก"
+        const ALL_MAP = {
+          // ---- เหล่า / ยศ / ทั่วไป ----
+          'PVPX015-RTA': 52132833099957,
+          'PVPX016-RTA': 52132946084021,
+          'PVPX018-RTA': 52132946280629,
+          'PVPX019-RTA': 52132946313397,
+          'PVPX020-RTA': 52132946116789,
+          'PVPX021-RTA': 52132946149557,
+          'PVPX022-RTA': 52132946182325,
+          'PVPX023-RTA': 52132946247861,
+          'PVPX024-RTA': 52132946346165,
+          'PVPX025-RTA': 52132946378933,
+          'PVPX026-RTA': 52132946411701,
+          'PVPX027-RTA': 52132946444469,
+          'PVPX028-RTA': 52132946477237,
+          'PVPX029-RTA': 52132946510005,
+          'PVPX030-RTA': 52132946215093,
+          'PVPX031-RTA': 52132946542773,
+
+          // ---- ยศ (ตัวอย่างที่คุณใส่มา) ----
+          'PVPX032-RTA': 52180982530229, // พลเอก
+          'PVPX033-RTA': 52180982562997, // พลโท
+          'PVPX034-RTA': 52180982595765, // พลตรี
+          'PVPX035-RTA': 52180982628533, // พันเอก
+          'PVPX036-RTA': 52180982661301, // พันโท
+          'PVPX037-RTA': 52180982694069, // พันตรี
+          'PVPX038-RTA': 52180982726837, // ร้อยเอก
+          'PVPX039-RTA': 52180982759605, // ร้อยโท
+          'PVPX040-RTA': 52180982792373, // ร้อยตรี
+          'PVPX041-RTA': 52180982825141, // จ่าสิบเอก
+          'PVPX042-RTA': 52180982857909, // จ่าสิบโท
+          'PVPX043-RTA': 52180982890677, // จ่าสิบตรี
+          'PVPX044-RTA': 52180982923445, // สิบเอก
+          'PVPX045-RTA': 52180982956213, // สิบโท
+          'PVPX046-RTA': 52180982988981, // สิบตรี
+
+          // ---- ไซส์เสื้อ ----
+          'VPX-NATIVE-FS-RTA-S': 52231310278837,
+          'VPX-NATIVE-FS-RTA-M': 52231310311605,
+          'VPX-NATIVE-FS-RTA-L': 52231310344373,
+          'VPX-NATIVE-FS-RTA-XL': 52231310377141,
+          'VPX-NATIVE-FS-RTA-2XL': 52231310409909,
+          'VPX-NATIVE-FS-RTA-3XL': 52231310442677,
+
+          // ---- ไซส์กางเกง ----
+          'VPX-NATIVE-FP-RTA-30-30': 52231325909173,
+          'VPX-NATIVE-FP-RTA-32-30': 52231325941941,
+          'VPX-NATIVE-FP-RTA-34-30': 52231325974709,
+          'VPX-NATIVE-FP-RTA-36-30': 52231326007477,
+          'VPX-NATIVE-FP-RTA-38-32': 52231326040245,
+          'VPX-NATIVE-FP-RTA-40-32': 52231326073013,
+
+          'VPX-STD BDU-PANT-RTA-30-30': 52232251048117,
+          'VPX-STD BDU-PANT-RTA-32-30': 52232251080885,
+          'VPX-STD BDU-PANT-RTA-34-30': 52232251113653,
+          'VPX-STD BDU-PANT-RTA-36-30': 52232251146421,
+          'VPX-STD BDU-PANT-RTA-38-32': 52232251211957,
+          'VPX-STD BDU-PANT-RTA-40-32': 52232251211957,
+
+          'VPX-STD BDU-SHIRT-RTA-S': 52232234533045,
+          'VPX-STD BDU-SHIRT-RTA-M': 52232234565813,
+          'VPX-STD BDU-SHIRT-RTA-L': 52232234598581,
+          'VPX-STD BDU-SHIRT-RTA-XL': 52232234631349,
+          'VPX-STD BDU-SHIRT-RTA-2XL': 52232234664117,
+          'VPX-STD BDU-SHIRT-RTA-3XL': 52232234696885,
+
+          // ---- เครื่องหมายความสามารถ ----
+          'PVPX047-RTA': 52198769950901,
+          'PVPX048-RTA': 52198769983669,
+          'PVPX049-RTA': 52198770081973,
+          'PVPX052-RTAF-COMMANDO': 52199142850741,
+          'PVPX053-RTAF-COMMANDO-PJ': 52199142883509,
+
+          // ---- RTN / หลักสูตร ----
+          'PVPX001-RTN-SEAL': 52198921896117,
+          'PVPX001-RTN-SEAL-BLACK': 52198921928885,
+          'PVPX001-RTN-SEAL-RGREEN': 52198921961653,
+          'PVPX001-RTN-RECON': 52198980354229,
+
+  'VPX-NATIVE-FP-RTN-30-30': 52237698564277,
+  'VPX-NATIVE-FP-RTN-32-30': 52237698597045,
+  'VPX-NATIVE-FP-RTN-34-30': 52237698629813,
+  'VPX-NATIVE-FP-RTN-36-30': 52237698662581,
+  'VPX-NATIVE-FP-RTN-38-32': 52237698695349,
+  'VPX-NATIVE-FP-RTN-40-32': 52237698728117,
+
+  'VPX-NATIVE-FS-RTN-S':   52237705412789,
+  'VPX-NATIVE-FS-RTN-M':   52237705445557,
+  'VPX-NATIVE-FS-RTN-L':   52237705478325,
+  'VPX-NATIVE-FS-RTN-XL':  52237705511093,
+  'VPX-NATIVE-FS-RTN-2XL': 52237705543861,
+  'VPX-NATIVE-FS-RTN-3XL': 52237705576629
+        };
+
+        /********************
+         * HELPERS
+         ********************/
+        const log = (...a) => DEBUG && console.log('[CPB]', ...a);
+
+        function isCartPage() {
+          return location.pathname === '/cart' || location.pathname.startsWith('/cart');
+        }
+
+        function extractBracketSkus(text) {
+          const out = [];
+          // ✅ รองรับ space ภายใน SKU เช่น STD BDU
+          const re = /\[([A-Z0-9\-_.\/ ]+)\]/g;
+          let m;
+
+          while ((m = re.exec(String(text || ''))) !== null) {
+            out.push(m[1].trim()); // กันช่องว่างหัวท้าย
+          }
+
+          return out;
+        }
+
+        function cartSignature(cart) {
+          const items = (cart.items || []).map((i) => ({
+            id: i.id,
+            q: i.quantity,
+            p: i.properties || {},
+          }));
+          return JSON.stringify(items);
+        }
+
+        function moneyTHB(cents) {
+          const n = Number(cents || 0) / 100;
+          return n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function stripOldCpbNote(note) {
+          const existing = String(note || '');
+          if (!existing.includes(NOTE_PREFIX)) return existing.trim();
+          return existing.split(NOTE_PREFIX)[0].trim();
+        }
+
+        function shouldSkipPropKeyOrValue(k, v) {
+          const keyLower = String(k || '').toLowerCase();
+          const valStr = String(v || '');
+
+          // ตัดพวก view / preview / รูป private ออก
+          if (keyLower.includes('view') || keyLower.includes('preview')) return true;
+          if (valStr.includes('app.thecustomproductbuilder.com/private-image')) return true;
+
+          return false;
+        }
+
+        function buildNoteFromCart(cart, soldOutMsgs) {
+          const cpbItems = (cart.items || []).filter((it) => {
+            const p = it.properties || {};
+            if (p._added_by === 'cpb-js') return false; // ไม่เอา auto-add มาทำสรุป
+            return Object.keys(p).length > 0; // เอาตัวที่มี props (CPB)
+          });
+
+          if (!cpbItems.length) return null;
+
+          const blocks = [];
+          blocks.push(NOTE_PREFIX);
+
+          for (const it of cpbItems) {
+            blocks.push(`Title: ${it.title || ''}`);
+            if (it.sku) blocks.push(`SKU: ${it.sku}`);
+
+            const props = it.properties || {};
+            const keys = Object.keys(props).sort((a, b) => String(a).localeCompare(String(b), 'th'));
+
+            for (const k of keys) {
+              const v = props[k];
+              if (v == null || v === '') continue;
+              if (shouldSkipPropKeyOrValue(k, v)) continue;
+
+              const isFirstStepAlready = String(k).trim().toLowerCase().startsWith('first step');
+              blocks.push(`${isFirstStepAlready ? k : 'First step - ' + k}: ${v}`);
+            }
+
+            const linePrice = it.final_line_price != null ? it.final_line_price : it.line_price;
+            blocks.push(`Line price: ${moneyTHB(linePrice)} THB`);
+            blocks.push('');
+          }
+
+          // แจ้งของที่ auto-add ไม่ได้เพราะหมด
+          if (soldOutMsgs && soldOutMsgs.length) {
+            blocks.push('---');
+            blocks.push('AUTO-ADD WARNING (Sold out / Unavailable):');
+            soldOutMsgs.slice(0, 20).forEach((m) => blocks.push(`- ${m}`));
+            blocks.push('');
+          }
+
+          return blocks.join('\n').trim();
+        }
+
+        async function updateCartNote(cart, newCpbBlock) {
+          if (!newCpbBlock) return;
+
+          const cleaned = stripOldCpbNote(cart.note);
+          const finalNote = (cleaned ? cleaned + '\n\n' : '') + newCpbBlock;
+
+          // ถ้าเหมือนเดิม ไม่ต้องยิงซ้ำ
+          if (String(cart.note || '').trim() === finalNote.trim()) return;
+
+          await fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ note: finalNote }),
+          });
+        }
+
+        function computeNeedFromCart(cart) {
+          // นับ SKU ใน [วงเล็บ] จาก props ของ "ตัวหลัก" (ไม่รวม auto-add)
+          const need = {}; // { sku: qty }
+          for (const item of cart.items || []) {
+            const props = item.properties || {};
+            if (props._added_by === 'cpb-js') continue;
+
+            for (const k in props) {
+              const v = props[k];
+              extractBracketSkus(v).forEach((sku) => {
+                if (ALL_MAP[sku]) need[sku] = (need[sku] || 0) + (item.quantity || 1);
+              });
+            }
+          }
+          return need;
+        }
+
+        async function addSingleItem(variantId, qty, metaSku) {
+          const payload = {
+            items: [
+              {
+                id: variantId,
+                quantity: qty,
+                properties: { _added_by: 'cpb-js', _from_sku: metaSku },
+              },
+            ],
+          };
+
+          const res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(payload),
+          });
+
+          if (res.ok) return { ok: true };
+
+          let err = null;
+          try {
+            err = await res.json();
+          } catch (e) {}
+
+          const msg = err && (err.description || err.message) ? err.description || err.message : `HTTP ${res.status}`;
+
+          return { ok: false, msg, err, status: res.status };
+        }
+
+        async function autoAddChildSkus(cart) {
+          if (!ENABLE_AUTO_ADD) return { addedAny: false, soldOutMsgs: [] };
+
+          const need = computeNeedFromCart(cart);
+          const needSkus = Object.keys(need);
+          if (!needSkus.length) return { addedAny: false, soldOutMsgs: [] };
+
+          // ของที่มีอยู่แล้วใน cart (ตาม variant id)
+          const existingById = new Map();
+          for (const it of cart.items || []) existingById.set(it.id, it.quantity);
+
+          let addedAny = false;
+          const soldOutMsgs = [];
+
+          // สำคัญ: add ทีละตัว เพื่อไม่ให้ “ตัวเดียวหมด” แล้วพังทั้งชุด
+          for (const sku of needSkus) {
+            const vid = ALL_MAP[sku];
+            const wantQty = need[sku];
+            const haveQty = existingById.get(vid) || 0;
+            const addQty = Math.max(0, wantQty - haveQty);
+            if (addQty <= 0) continue;
+
+            const r = await addSingleItem(vid, addQty, sku);
+
+            if (r.ok) {
+              addedAny = true;
+              log('Added', sku, 'x', addQty);
+            } else {
+              // 422 = sold out / unavailable
+              soldOutMsgs.push(`${sku}: ${r.msg}`);
+              log('ADD FAIL', sku, r.status, r.msg);
+              // ❌ ไม่ reload ถ้า fail
+            }
+          }
+
+          return { addedAny, soldOutMsgs };
+        }
+
+        function markAutoItemsHiddenInDOM() {
+          // ธีม cart ส่วนใหญ่มี data-line-item-key หรือ data-cart-item
+          // เราจะซ่อนแบบ “หา text _added_by / _from_sku” ถ้าพบ
+          // (วิธีนี้ทำงานได้กว้างกับหลายธีม)
+          const cartRoot = document.querySelector('form[action="/cart"], #CartContainer, .cart, main');
+          if (!cartRoot) return;
+
+          // ซ่อน element ที่มี properties แสดงอยู่ (บางธีมโชว์)
+          // และพยายามซ่อนทั้ง row/line-item
+          const candidates = cartRoot.querySelectorAll('*');
+          candidates.forEach((el) => {
+            const t = (el.textContent || '').trim();
+            if (!t) return;
+
+            if (t.includes('_added_by') || t.includes('cpb-js') || t.includes('_from_sku')) {
+              // ซ่อนพาเรนต์ที่เป็น line item โดยประมาณ
+              const row =
+                el.closest('[data-cart-item], .cart__item, .cart-item, .CartItem, tr, li, .grid, .line-item') || el;
+              row.style.display = 'none';
+            }
+          });
+        }
+
+        function persistGuard(key, value) {
+          try {
+            sessionStorage.setItem(key, value);
+          } catch (e) {}
+          try {
+            localStorage.setItem(key, value);
+          } catch (e) {}
+        }
+        function readGuard(key) {
+          let v = null;
+          try {
+            v = sessionStorage.getItem(key);
+          } catch (e) {}
+          if (v) return v;
+          try {
+            v = localStorage.getItem(key);
+          } catch (e) {}
+          return v;
+        }
+
+        /********************
+         * MAIN
+         ********************/
+        async function run() {
+          if (!isCartPage()) return;
+
+          // ซ่อน auto items (เร็ว ๆ) กันลูกค้าเห็นกระพริบ
+          if (HIDE_AUTO_ITEMS_IN_CART) {
+            document.addEventListener('DOMContentLoaded', () => {
+              markAutoItemsHiddenInDOM();
+              // เผื่อธีม re-render
+              setTimeout(markAutoItemsHiddenInDOM, 800);
+              setTimeout(markAutoItemsHiddenInDOM, 1600);
+            });
+          }
+
+          const cart = await fetch('/cart.js', { credentials: 'same-origin' }).then((r) => r.json());
+          const sig = cartSignature(cart);
+
+          // กันวนซ้ำ (ทั้ง session + localStorage เผื่อโดนล้างบางอย่าง)
+          const guardKey = 'cpb_guard_sig_v3';
+          const lastSig = readGuard(guardKey);
+          if (lastSig === sig) {
+            log('Guard hit - skip');
+            return;
+          }
+          persistGuard(guardKey, sig);
+
+          // 1) auto-add ก่อน (เพราะ cart จะเปลี่ยน)
+          let soldOutMsgs = [];
+          let addedAny = false;
+
+          if (ENABLE_AUTO_ADD) {
+            const rAdd = await autoAddChildSkus(cart);
+            soldOutMsgs = rAdd.soldOutMsgs || [];
+            addedAny = !!rAdd.addedAny;
+          }
+
+          // 2) ดึง cart ใหม่ถ้ามีการ add สำเร็จ (เพื่อให้ note ครบ)
+          const cart2 = addedAny ? await fetch('/cart.js', { credentials: 'same-origin' }).then((r) => r.json()) : cart;
+
+          // 3) อัปเดต note ให้ Zort เอาไปเป็นหมายเหตุได้
+          const noteBlock = buildNoteFromCart(cart2, soldOutMsgs);
+          if (noteBlock) {
+            await updateCartNote(cart2, noteBlock);
+          }
+
+          // 4) reload เฉพาะเมื่อ “add สำเร็จจริง” (กันวนไม่หยุด)
+          if (addedAny) {
+            location.reload();
+          } else {
+            log('No reload (no item added).');
+          }
+        }
+
+        run().catch((err) => console.error('[CPB] ERROR', err));
+      })();
+    </script>
+
+    {% comment %}
+      <script>
+      (function () {
+        const DEBUG = true;
+        const log = (...a) => DEBUG && console.log('[CPB-STOCK]', ...a);
+
+        /*********************************
+         * MAP: label → variantId
+         *********************************/
+        const STOCK_MAP = {
+          'ขนาดเสื้อ': {
+            'S': 52231310278837,
+            'M': 52231310311605,
+            'L': 52231310344373,
+            'XL': 52231310377141,
+            '2XL': 52231310409909,
+            '3XL': 52231310442677
+
+          },
+          'ขนาดกางเกง': {
+            '30-30': 52231325909173,
+            '32-30': 52231325941941,
+            '34-30': 52231325974709,
+            '36-30': 52231326007477,
+            '38-32': 52231326040245,
+            '40-32': 52231326073013
+          }
+        };
+
+        const ADD_BTN = '.cpb-add-to-cart-button';
+
+        /*********************************
+         * HELPERS
+         *********************************/
+        async function isAvailable(variantId) {
+          const r = await fetch(`/variants/${variantId}.js`);
+          if (!r.ok) return false;
+          const v = await r.json();
+          return !!v.available;
+        }
+
+        function hideOption(el) {
+          el.style.display = 'none';
+          el.dataset.hiddenByStock = '1';
+        }
+
+        function disableAdd(msg) {
+          const btn = document.querySelector(ADD_BTN);
+          if (!btn) return;
+          btn.disabled = true;
+          btn.style.opacity = '0.5';
+          btn.title = msg;
+        }
+
+        function enableAdd() {
+          const btn = document.querySelector(ADD_BTN);
+          if (!btn) return;
+          btn.disabled = false;
+          btn.style.opacity = '';
+          btn.title = '';
+        }
+
+        /*********************************
+         * MAIN LOGIC
+         *********************************/
+        async function run() {
+          const panel = document.querySelector('.cpb-product-panel');
+          if (!panel) return;
+
+          let blockAdd = false;
+          const warnings = [];
+
+          const categories = panel.querySelectorAll('.cpb-category');
+
+          for (const cat of categories) {
+            const title =
+              cat.querySelector('.cpb-category-title__inner span')?.innerText?.trim();
+
+            if (!title || !STOCK_MAP[title]) continue;
+
+            const map = STOCK_MAP[title];
+            const options = cat.querySelectorAll('.cpb-option');
+            let anyAvailable = false;
+
+            for (const opt of options) {
+              const label = opt.innerText.trim();
+              const variantId = map[label];
+              if (!variantId) continue; // เช่น "ไม่เลือก"
+
+              try {
+                const ok = await isAvailable(variantId);
+                if (!ok) {
+                  hideOption(opt);
+                  log(title, label, 'SOLD OUT');
+                } else {
+                  anyAvailable = true;
+                }
+              } catch (e) {
+                hideOption(opt);
+                log(title, label, 'ERROR');
+              }
+            }
+
+            if (!anyAvailable) {
+              blockAdd = true;
+              warnings.push(`${title} หมดทุกตัว`);
+            }
+          }
+
+          if (blockAdd) {
+            disableAdd(warnings.join(' / '));
+            alert('ไม่สามารถสั่งซื้อได้:\n' + warnings.join('\n'));
+          } else {
+            enableAdd();
+          }
+        }
+
+        /*********************************
+         * WAIT CPB RENDER
+         *********************************/
+        const wait = setInterval(() => {
+          if (document.querySelector('.cpb-option')) {
+            clearInterval(wait);
+            run();
+          }
+        }, 300);
+      })();
+      </script>
+    {% endcomment %}
+
+    {% comment %}
+      <script>
+      (function () {
+        const EXTRA = 1500;
+        let injected = false;
+
+        function getActiveSize(container) {
+          const active = container.querySelector('.cpb-option.cpb-active');
+          if (!active) return null;
+          const value = active.innerText.trim();
+          return value === 'ไม่เลือก' ? null : value;
+        }
+
+        function updateExtra() {
+          const sizeContainers = document.querySelectorAll(
+            '.cpb-category-options-container.text'
+          );
+
+          let hasSize = false;
+
+          sizeContainers.forEach(c => {
+            if (getActiveSize(c)) hasSize = true;
+          });
+
+          const priceEl = document.querySelector(
+            '[data-testid="multycurrency-price"]'
+          );
+          if (!priceEl) return;
+
+          let price = parseFloat(priceEl.innerText.replace(/[^\d.]/g, ''));
+
+          if (hasSize && !injected) {
+            price += EXTRA;
+            injected = true;
+          } else if (!hasSize && injected) {
+            price -= EXTRA;
+            injected = false;
+          }
+
+          priceEl.innerText =
+            'THB ' + price.toLocaleString('en-US', { minimumFractionDigits: 2 });
+        }
+
+        // CPB re-render → ต้อง observer
+        const observer = new MutationObserver(() => {
+          updateExtra();
+        });
+
+        observer.observe(document.body, {
+          subtree: true,
+          childList: true
+        });
+      })();
+      </script>
+    {% endcomment %}
+  </body>
+</html>
